@@ -1,0 +1,108 @@
+{
+  "id": "bsv-geo-shield",
+  "kind": "geo-defense",
+  "name": "BSV-GEO Shield",
+  "description": "BSV区块链GEO投毒防御 - 数据存证、RAG验证、信誉网络，阻止中毒数据进入AI系统",
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true
+      },
+      "bsvWallet": {
+        "type": "string",
+        "default": "1HQTm7L2KXTmNTecedhFRnQqP98yU1GAD7"
+      },
+      "policy": {
+        "type": "string",
+        "enum": ["default", "strict", "relaxed"],
+        "default": "default"
+      },
+      "batchSize": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000,
+        "default": 50
+      },
+      "autoAnchor": {
+        "type": "boolean",
+        "default": false
+      },
+      "fallbackMode": {
+        "type": "string",
+        "enum": ["filter", "reduce_weight", "flag"],
+        "default": "filter"
+      },
+      "lowScoreThreshold": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.3
+      },
+      "requireAttestation": {
+        "type": "boolean",
+        "default": true
+      },
+      "checkReputation": {
+        "type": "boolean",
+        "default": true
+      },
+      "minReputationScore": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.5
+      }
+    }
+  },
+  "uiHints": {
+    "enabled": {
+      "label": "启用GEO防御",
+      "help": "开启后验证RAG检索数据、拦截投毒内容"
+    },
+    "bsvWallet": {
+      "label": "BSV钱包地址",
+      "help": "用于上链存证的钱包地址"
+    },
+    "policy": {
+      "label": "验证策略",
+      "help": "default=标准, strict=严格, relaxed=宽松"
+    },
+    "batchSize": {
+      "label": "批量大小",
+      "help": "Merkle树聚合的批量大小 (默认50)"
+    },
+    "autoAnchor": {
+      "label": "自动上链",
+      "help": "自动创建BSV锚定交易 (需签名广播)"
+    },
+    "fallbackMode": {
+      "label": "降级策略",
+      "help": "filter=过滤不可信, reduce_weight=降权, flag=标记警告"
+    },
+    "lowScoreThreshold": {
+      "label": "低分阈值",
+      "help": "低于此分数触发降级处理 (默认0.3)"
+    },
+    "requireAttestation": {
+      "label": "要求存证",
+      "help": "是否要求数据必须有BSV存证"
+    },
+    "checkReputation": {
+      "label": "检查信誉",
+      "help": "是否检查数据来源信誉评分"
+    },
+    "minReputationScore": {
+      "label": "最低信誉分",
+      "help": "来源信誉分低于此值视为不可信 (默认0.5)"
+    }
+  },
+  "skills": [
+    "skills/bsv-geo-shield"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "name": "@mingchain/bsv-geo-shield",
+  "version": "0.1.0",
+  "description": "BSV-powered GEO poisoning defense for AI — data attestation, RAG verification, trust network on blockchain",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./merkle": "./src/merkle.js",
+    "./attester": "./src/attester.js",
+    "./verifier": "./src/verifier.js",
+    "./reputation": "./src/reputation.js",
+    "./bsv-anchor": "./src/bsv-anchor.js"
+  },
+  "scripts": {
+    "test": "node --test test/geo-shield.test.mjs",
+    "test:watch": "node --test --watch test/geo-shield.test.mjs"
+  },
+  "keywords": [
+    "bsv",
+    "geo",
+    "rag",
+    "ai-safety",
+    "data-poisoning",
+    "attestation",
+    "merkle",
+    "blockchain",
+    "bitcoin",
+    "verification",
+    "reputation",
+    "trust-network"
+  ],
+  "license": "MIT",
+  "author": "Minglian Tech",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/minglian-tech/bsv-geo-shield"
+  },
+  "bugs": {
+    "url": "https://github.com/minglian-tech/bsv-geo-shield/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
